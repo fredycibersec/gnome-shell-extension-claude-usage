@@ -2,3 +2,6 @@ dist/
 src/locale/
 src/schemas/gschemas.compiled
 __pycache__/
+windows/**/bin/
+windows/**/obj/
+windows/publish/

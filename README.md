@@ -15,6 +15,9 @@ your **Claude Code** usage.
   automatic price table updates.
 - English and Spanish.
 
+> [!NOTE]
+> **Windows 11:** an alpha tray-app version with the same data lives in [`windows/`](windows/README.md).
+
 ## Requirements
 
 - GNOME Shell 50

@@ -1,0 +1,44 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Allows building on Linux/macOS; the app itself only runs on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ClaudeUsageTray</RootNamespace>
+    <AssemblyName>ClaudeUsageTray</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>0.0.1-alpha</Version>
+    <Product>Claude Usage Tray</Product>
+    <Description>Windows 11 tray indicator for Claude subscription limits and API-equivalent spend</Description>
+    <Copyright>Fredy Cibersec and contributors</Copyright>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en;es</SatelliteResourceLanguages>
+    <!-- WFO0003 suggests moving the DPI setting out of app.manifest; the app is WPF-driven and PerMonitorV2
+         has to be set before any window exists, so the manifest is the right place. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!-- dotnet publish -c Release -r win-x64 → one self-contained ClaudeUsageTray.exe -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The same price table as the GNOME extension, refreshed weekly by the update-pricing workflow. -->
+    <EmbeddedResource Include="../../src/helper/pricing.json" LogicalName="pricing.json" Link="pricing.json" />
+  </ItemGroup>
+
+</Project>
